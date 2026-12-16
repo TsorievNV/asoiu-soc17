@@ -1,0 +1,174 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="soc17" name="Архитектура SoC">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1340" pageHeight="890">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Архитектура SoC для игры «Тамагочи»" vertex="1" parent="1" style="text;html=0;align=center;verticalAlign=middle;whiteSpace=wrap;fillColor=none;strokeColor=none;fontColor=#000000;fontFamily=Arial;fontSize=29;fontStyle=1;">
+          <mxGeometry as="geometry" x="0" y="28" width="1340" height="42" />
+        </mxCell>
+        <mxCell id="asm" value="Исходники .asm&#10;Сортировка / секундомер / «Тамагочи»" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=15;fontFamily=Arial;">
+          <mxGeometry as="geometry" x="30" y="103" width="352" height="65" />
+        </mxCell>
+        <mxCell id="assembler" value="Собственный ассемблер&#10;Python → машинный код .hex" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=15;fontFamily=Arial;">
+          <mxGeometry as="geometry" x="427" y="103" width="280" height="65" />
+        </mxCell>
+        <mxCell id="soc" value="" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#F4F4F4;strokeColor=#000000;fontColor=#000000;fontSize=15;fontFamily=Arial;container=1;recursiveResize=0;">
+          <mxGeometry as="geometry" x="20" y="209" width="1040" height="595" />
+        </mxCell>
+        <mxCell id="socTitle" value="SoC в симуляторе  •  soc.v" vertex="1" parent="soc" style="text;html=0;align=center;verticalAlign=middle;whiteSpace=wrap;fillColor=none;strokeColor=none;fontColor=#000000;fontFamily=Arial;fontSize=21;fontStyle=1;">
+          <mxGeometry as="geometry" x="10" y="5" width="1020" height="32" />
+        </mxCell>
+        <mxCell id="cpu" value="" vertex="1" parent="soc" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=15;fontFamily=Arial;container=1;recursiveResize=0;">
+          <mxGeometry as="geometry" x="28" y="68" width="620" height="314" />
+        </mxCell>
+        <mxCell id="cpuTitle" value="CPU  •  32-разрядный тракт данных" vertex="1" parent="cpu" style="text;html=0;align=center;verticalAlign=middle;whiteSpace=wrap;fillColor=none;strokeColor=none;fontColor=#000000;fontFamily=Arial;fontSize=17;fontStyle=1;">
+          <mxGeometry as="geometry" x="10" y="5" width="600" height="28" />
+        </mxCell>
+        <mxCell id="pc" value="Счётчик команд&#10;PC" vertex="1" parent="cpu" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=15;fontFamily=Arial;">
+          <mxGeometry as="geometry" x="23" y="53" width="153" height="56" />
+        </mxCell>
+        <mxCell id="control" value="Устройство управления&#10;Декодирование и управление конвейером" vertex="1" parent="cpu" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=15;fontFamily=Arial;">
+          <mxGeometry as="geometry" x="220" y="53" width="373" height="56" />
+        </mxCell>
+        <mxCell id="regs" value="Регистровый файл" vertex="1" parent="cpu" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=15;fontFamily=Arial;">
+          <mxGeometry as="geometry" x="23" y="153" width="153" height="60" />
+        </mxCell>
+        <mxCell id="alu" value="АЛУ&#10;Арифметика, логика" vertex="1" parent="cpu" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=15;fontFamily=Arial;">
+          <mxGeometry as="geometry" x="220" y="153" width="149" height="60" />
+        </mxCell>
+        <mxCell id="decay" value="STAT_DECAY&#10;Насыщение до нуля" vertex="1" parent="cpu" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=15;fontFamily=Arial;">
+          <mxGeometry as="geometry" x="413" y="153" width="180" height="60" />
+        </mxCell>
+        <mxCell id="wb" value="Выбор результата и запись в регистр" vertex="1" parent="cpu" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=15;fontFamily=Arial;">
+          <mxGeometry as="geometry" x="204" y="244" width="360" height="43" />
+        </mxCell>
+        <mxCell id="cache" value="Кэш инструкций" vertex="1" parent="soc" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=15;fontFamily=Arial;">
+          <mxGeometry as="geometry" x="688" y="121" width="140" height="56" />
+        </mxCell>
+        <mxCell id="rom" value="ROM команд" vertex="1" parent="soc" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=15;fontFamily=Arial;">
+          <mxGeometry as="geometry" x="865" y="121" width="145" height="56" />
+        </mxCell>
+        <mxCell id="ram" value="RAM данных&#10;Массив сортировки" vertex="1" parent="soc" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=15;fontFamily=Arial;">
+          <mxGeometry as="geometry" x="715" y="274" width="295" height="81" />
+        </mxCell>
+        <mxCell id="decoder" value="Шина данных и дешифратор адресов RAM / MMIO&#10;LOAD / STORE" vertex="1" parent="soc" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=15;fontFamily=Arial;">
+          <mxGeometry as="geometry" x="28" y="413" width="982" height="51" />
+        </mxCell>
+        <mxCell id="input" value="MMIO  •  Очередь нажатий" vertex="1" parent="soc" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=15;fontFamily=Arial;">
+          <mxGeometry as="geometry" x="28" y="515" width="270" height="57" />
+        </mxCell>
+        <mxCell id="timer" value="MMIO  •  Счётчик тактов" vertex="1" parent="soc" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=15;fontFamily=Arial;">
+          <mxGeometry as="geometry" x="371" y="515" width="254" height="57" />
+        </mxCell>
+        <mxCell id="display" value="MMIO  •  Матрица LED 8×8&#10;Буфер кадра и показания секундомера" vertex="1" parent="soc" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=15;fontFamily=Arial;">
+          <mxGeometry as="geometry" x="699" y="515" width="311" height="57" />
+        </mxCell>
+        <mxCell id="host" value="Компьютер пользователя&#10;&#10;Python + Icarus Verilog&#10;&#10;Ввод с клавиатуры&#10;&#10;Отображение матрицы 8×8&#10;и секундомера" vertex="1" parent="1" style="rounded=0;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=15;fontFamily=Arial;">
+          <mxGeometry as="geometry" x="1103" y="330" width="217" height="451" />
+        </mxCell>
+        <mxCell id="compile" edge="1" parent="1" source="asm" target="assembler" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;startArrow=none;startFill=1;strokeColor=#000000;strokeWidth=1.6;dashed=0;exitX=1;exitY=0.492308;exitPerimeter=0;entryX=0;entryY=0.492308;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="load" edge="1" parent="1" source="assembler" target="rom" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;startArrow=none;startFill=1;strokeColor=#000000;strokeWidth=1.6;dashed=1;exitX=1;exitY=0.492308;exitPerimeter=0;entryX=0.724138;entryY=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="990" y="135" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="address" edge="1" parent="1" source="pc" target="cache" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;startArrow=none;startFill=1;strokeColor=#000000;strokeWidth=1.6;dashed=0;exitX=0.496732;exitY=0;exitPerimeter=0;entryX=0.457143;entryY=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="147" y="316" />
+              <mxPoint x="772" y="316" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="branch" edge="1" parent="1" source="control" target="pc" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;startArrow=none;startFill=1;strokeColor=#000000;strokeWidth=1.6;dashed=0;exitX=0;exitY=0.553571;exitPerimeter=0;entryX=1;entryY=0.553571;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="instr" edge="1" parent="1" source="cache" target="control" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;startArrow=none;startFill=1;strokeColor=#000000;strokeWidth=1.6;dashed=0;exitX=0;exitY=0.535714;exitPerimeter=0;entryX=1;entryY=0.535714;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="fetch" edge="1" parent="1" source="cache" target="rom" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;startArrow=block;startFill=1;strokeColor=#000000;strokeWidth=1.6;dashed=0;exitX=1;exitY=0.535714;exitPerimeter=0;entryX=0;entryY=0.535714;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="selectors" edge="1" parent="1" source="control" target="regs" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;startArrow=none;startFill=1;strokeColor=#000000;strokeWidth=1.6;dashed=0;exitX=0.0723861;exitY=1;exitPerimeter=0;entryX=0.496732;entryY=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="295" y="405" />
+              <mxPoint x="147" y="405" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="alu_select" edge="1" parent="1" source="control" target="alu" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;startArrow=none;startFill=1;strokeColor=#000000;strokeWidth=1.6;dashed=0;exitX=0.203753;exitY=1;exitPerimeter=0;entryX=0.510067;entryY=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="decay_select" edge="1" parent="1" source="control" target="decay" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;startArrow=none;startFill=1;strokeColor=#000000;strokeWidth=1.6;dashed=0;exitX=0.761394;exitY=1;exitPerimeter=0;entryX=0.505556;entryY=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="alu_operand" edge="1" parent="1" source="regs" target="alu" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;startArrow=none;startFill=1;strokeColor=#000000;strokeWidth=1.6;dashed=0;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="decay_operand" edge="1" parent="1" source="regs" target="decay" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;startArrow=none;startFill=1;strokeColor=#000000;strokeWidth=1.6;dashed=0;exitX=0.764706;exitY=1;exitPerimeter=0;entryX=0.683333;entryY=1;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="188" y="503" />
+              <mxPoint x="584" y="503" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="alu_result" edge="1" parent="1" source="alu" target="wb" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;startArrow=none;startFill=1;strokeColor=#000000;strokeWidth=1.6;dashed=0;exitX=0.510067;exitY=1;exitPerimeter=0;entryX=0.255556;entryY=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="decay_result" edge="1" parent="1" source="decay" target="wb" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;startArrow=none;startFill=1;strokeColor=#000000;strokeWidth=1.6;dashed=0;exitX=0.3;exitY=1;exitPerimeter=0;entryX=0.730556;entryY=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="write" edge="1" parent="1" source="wb" target="regs" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;startArrow=none;startFill=1;strokeColor=#000000;strokeWidth=1.6;dashed=0;exitX=0;exitY=0.488372;exitPerimeter=0;entryX=0.248366;entryY=1;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="109" y="542" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mem" edge="1" parent="1" source="cpu" target="decoder" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;startArrow=block;startFill=1;strokeColor=#000000;strokeWidth=1.6;dashed=0;exitX=0.619355;exitY=1;exitPerimeter=0;entryX=0.391039;entryY=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="ram_link" edge="1" parent="1" source="ram" target="decoder" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;startArrow=block;startFill=1;strokeColor=#000000;strokeWidth=1.6;dashed=0;exitX=0.522034;exitY=1;exitPerimeter=0;entryX=0.856415;entryY=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="input_link" edge="1" parent="1" source="decoder" target="input" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;startArrow=block;startFill=1;strokeColor=#000000;strokeWidth=1.6;dashed=0;exitX=0.137475;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="timer_link" edge="1" parent="1" source="decoder" target="timer" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;startArrow=block;startFill=1;strokeColor=#000000;strokeWidth=1.6;dashed=0;exitX=0.478615;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="display_link" edge="1" parent="1" source="decoder" target="display" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;startArrow=block;startFill=1;strokeColor=#000000;strokeWidth=1.6;dashed=0;exitX=0.842159;exitY=1;exitPerimeter=0;entryX=0.501608;entryY=0;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="screen" edge="1" parent="1" source="display" target="host" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;startArrow=none;startFill=1;strokeColor=#000000;strokeWidth=1.6;dashed=1;exitX=1;exitY=0.491228;exitPerimeter=0;entryX=0;entryY=0.935698;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="keyboard" edge="1" parent="1" source="host" target="input" style="edgeStyle=segmentEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;startArrow=none;startFill=1;strokeColor=#000000;strokeWidth=1.6;dashed=1;exitX=0.364055;exitY=1;exitPerimeter=0;entryX=0.5;entryY=1;entryPerimeter=0;">
+          <mxGeometry as="geometry" relative="1">
+            <Array as="points">
+              <mxPoint x="1182" y="840" />
+              <mxPoint x="183" y="840" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="hex" value="загрузка .hex" vertex="1" parent="1" style="text;html=0;align=center;verticalAlign=middle;whiteSpace=wrap;fillColor=none;strokeColor=none;fontColor=#000000;fontFamily=Arial;fontSize=14;fontStyle=0;">
+          <mxGeometry as="geometry" x="781" y="112" width="185" height="21" />
+        </mxCell>
+        <mxCell id="keys" value="события клавиатуры" vertex="1" parent="1" style="text;html=0;align=center;verticalAlign=middle;whiteSpace=wrap;fillColor=none;strokeColor=none;fontColor=#000000;fontFamily=Arial;fontSize=14;fontStyle=0;">
+          <mxGeometry as="geometry" x="506" y="814" width="230" height="23" />
+        </mxCell>
+        <mxCell id="legend" value="Сплошные линии — связи RTL. Пунктир — загрузка прошивки и обмен с компьютером." vertex="1" parent="1" style="text;html=0;align=center;verticalAlign=middle;whiteSpace=wrap;fillColor=none;strokeColor=none;fontColor=#000000;fontFamily=Arial;fontSize=15;fontStyle=0;">
+          <mxGeometry as="geometry" x="30" y="861" width="1280" height="23" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,17 @@
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+OK
+rtl/soc.v:29: warning: @* is sensitive to all 256 words in array 'ram'.
+rtl/soc.v:31: warning: @* is sensitive to all 8 words in array 'fifo'.
+VCD info: dumpfile build/soc17.vcd opened for output.
+PASS sort case 0, cycles=412
+PASS sort case 1, cycles=21
+PASS sort case 2, cycles=62
+PASS stopwatch and FIFO, stop=38 ticks
+PASS pet, independent controls, animation and saturation
+tests/check.v:96: $finish called at 50614 (1s)
+rtl/soc.v:29: warning: @* is sensitive to all 256 words in array 'ram'.
+rtl/soc.v:31: warning: @* is sensitive to all 8 words in array 'fifo'.
+PASS host bridge: 50 frames; feed: 00070707 -> 00070708
