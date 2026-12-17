@@ -75,7 +75,7 @@ def game(mode):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode',choices=('build','test','pet','stopwatch'))
+    parser.add_argument('mode',choices=('build','test','pet','stopwatch','visual'))
     args = parser.parse_args()
     (ROOT/'build').mkdir(exist_ok=True)
     for name in ('sort','stopwatch','pet'):
@@ -85,6 +85,15 @@ def main():
         run('vvp',compile_sim('check','tests/check.v'),'+vcd')
         from tests.test_bridge import check
         check(compile_sim('interactive','sim/interactive.v'))
+    elif args.mode == 'visual':
+        try:
+            from visual import launch
+        except ModuleNotFoundError as error:
+            if error.name not in ('tkinter', '_tkinter'):
+                raise
+            raise SystemExit('Для оконного режима нужен Tkinter (python3-tk в Debian/Ubuntu).') from error
+        launch(ROOT, compile_sim('interactive','sim/interactive.v'),
+               compile_sim('sort_view','sim/sort_view.v'))
     elif args.mode != 'build':
         game(args.mode)
 
